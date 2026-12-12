@@ -1,0 +1,89 @@
+---
+output: github_document
+---
+
+# BIO215 Group 29: Breast Cancer Classification
+
+## Overview
+
+BIO215Group29 is an R package for breast cancer classification using machine learning. It provides a prediction function based on two trained models: Random Forest and Logistic Regression.
+
+The models were trained using the Wisconsin Diagnostic Breast Cancer dataset and use 30 numerical features extracted from digitised images of fine needle aspirates (FNA) of breast masses.
+
+The package predicts whether a sample is classified as Benign or Malignant.
+
+## Installation
+
+Install the package from GitHub using:
+
+```r
+install.packages("remotes")
+remotes::install_github("YOUR_GITHUB_USERNAME/BIO215Group29")
+```
+
+Replace `YOUR_GITHUB_USERNAME` with the GitHub account or organisation that hosts the repository.
+
+## Usage
+
+Load the package:
+
+```r
+library(BIO215Group29)
+```
+
+The `predict_cancer()` function accepts a data frame containing the 30 required numerical features.
+
+### Random Forest
+
+```r
+predictions_rf <- predict_cancer(
+  data = your_data,
+  model = "rf"
+)
+
+head(predictions_rf)
+```
+
+### Logistic Regression
+
+```r
+predictions_lr <- predict_cancer(
+  data = your_data,
+  model = "logistic"
+)
+
+head(predictions_lr)
+```
+
+The function returns a factor containing the predicted classes: `Benign` or `Malignant`.
+
+### Input requirements
+
+- Input must be a data frame.
+- All 30 required feature columns must be present.
+- Feature values must be numeric and finite.
+- Additional columns are allowed and are ignored by the prediction function.
+
+## Model Performance
+
+The models were evaluated using a held-out test set containing 170 samples.
+
+| Metric | Random Forest | Logistic Regression |
+|:--|--:|--:|
+| Accuracy | 0.9588 | 0.9765 |
+| AUROC | 0.9897 | 0.9951 |
+| AUPRC | 0.9863 | 0.9929 |
+
+Logistic Regression achieved higher performance across the three reported metrics on this test set.
+
+These results represent performance on the original held-out test set and do not establish generalisability to independent populations or clinical settings.
+
+## Shiny Application
+
+The project also provides an interactive Shiny application for breast cancer prediction.
+
+[Open the BIO215 Group 29 Shiny App](https://pdin.shinyapps.io/bio215-group29/)
+
+## Notes
+
+This package is intended for educational and research purposes. Its predictions should not be used as a substitute for professional medical diagnosis.

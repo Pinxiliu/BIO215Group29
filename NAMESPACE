@@ -1,0 +1,5 @@
+export(predict_cancer)
+importFrom(stats,predict)
+import(caret)
+import(glmnet)
+import(randomForest)
