@@ -2,27 +2,31 @@ Package: BIO215Group29
 Type: Package
 Title: Breast Cancer Classification Using Machine Learning
 Version: 0.1.0
-Authors@R: 
+Authors@R:
     person(
       "BIO215", "Group29",
       email = "Pinxi.Liu24@student.xjtlu.edu.cn",
       role = c("aut", "cre")
     )
-Description: Provides breast cancer classification using Random Forest
-    and Logistic Regression models trained on the Wisconsin Diagnostic
-    Breast Cancer dataset. Includes functions for predicting benign or
-    malignant diagnoses from the 30 numerical input features.
+Description: Provides breast cancer classification using pre-trained Random
+    Forest and Ridge Logistic Regression models trained on the Wisconsin
+    Diagnostic Breast Cancer (WDBC) dataset. The package predicts benign
+    or malignant classes from 30 numerical cell-nucleus morphological
+    features without requiring model retraining. Includes an example
+    dataset and documented prediction functions for reproducible use.
+    Intended for educational and research purposes only.
 License: MIT + file LICENSE
 Encoding: UTF-8
-LazyData: true
 Depends:
     R (>= 3.5.0)
 Imports:
     caret,
     glmnet,
     randomForest
+Suggests:
+    testthat (>= 3.0.0)
+URL: https://github.com/Pinxiliu/BIO215Group29
+BugReports: https://github.com/Pinxiliu/BIO215Group29/issues
 Roxygen: list(markdown = TRUE)
 Config/roxygen2/version: 8.1.2
-Suggests: 
-    testthat (>= 3.0.0)
 Config/testthat/edition: 3
