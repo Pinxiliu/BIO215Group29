@@ -1,21 +1,18 @@
-
-# BIO215Group29
+# BIO215 Group 29: Breast Cancer Classification
 
 ## Overview
 
-BIO215Group29 is an R package for breast cancer classification using
-machine learning. It provides two trained classification models: Random
-Forest and Logistic Regression.
+BIO215Group29 is an R package for breast cancer classification using machine learning. It provides a prediction function based on two trained models: Random Forest and Ridge Logistic Regression.
 
-The models were trained using the Wisconsin Diagnostic Breast Cancer
-dataset and use 30 numerical features extracted from breast cancer cell
-nuclei to predict whether a sample is Benign or Malignant.
+The models were trained using the Wisconsin Diagnostic Breast Cancer (WDBC) dataset and use 30 numerical features extracted from digitised images of fine needle aspirates (FNA) of breast masses.
+
+The package predicts whether a sample is classified as Benign or Malignant without requiring users to retrain the models.
 
 ## Installation
 
 Install the package from GitHub using:
 
-``` r
+```r
 install.packages("remotes")
 remotes::install_github("Pinxiliu/BIO215Group29")
 ```
@@ -24,72 +21,148 @@ remotes::install_github("Pinxiliu/BIO215Group29")
 
 Load the package:
 
-``` r
+```r
 library(BIO215Group29)
 ```
 
-Prepare a data frame containing the 30 required numerical features. The
-column names must match the features used by the trained models.
+The `predict_cancer()` function accepts a data frame containing the 30 required numerical features.
 
-### Input Requirements
+### Load the included example dataset
 
-The input must be a data.frame containing all 30 required feature
-columns. All feature columns must be numeric and contain finite values.
-Additional columns are allowed and will be ignored.
+The package includes an example dataset containing six samples and all 30 required numerical features from the WDBC dataset.
 
-Both models classify a sample as Malignant when its predicted
-probability is greater than or equal to 0.5; otherwise, it is classified
-as Benign.
+```r
+example_file <- system.file(
+  "extdata",
+  "example_input.csv",
+  package = "BIO215Group29"
+)
 
-For Random Forest predictions:
+example_data <- read.csv(
+  example_file,
+  check.names = FALSE
+)
 
-``` r
-your_data <- read.csv("your_data.csv", check.names = FALSE)
+dim(example_data)
+```
 
+The example dataset is provided for demonstrating the prediction function and is not intended for independent model performance evaluation.
+
+### Random Forest
+
+```r
 predictions_rf <- predict_cancer(
-  data = your_data,
+  data = example_data,
   model = "rf"
 )
 
-print(predictions_rf)
+predictions_rf
 ```
 
-For Logistic Regression predictions:
+### Ridge Logistic Regression
 
-``` r
+```r
 predictions_lr <- predict_cancer(
-  data = your_data,
+  data = example_data,
   model = "logistic"
 )
 
-print(predictions_lr)
+predictions_lr
 ```
 
-The function returns predicted class labels: `Benign` or `Malignant`.
+Both models return the following predicted classes for the included example dataset:
+
+```text
+Benign Benign Benign Malignant Malignant Malignant
+```
+
+The function returns a factor containing one predicted class per input sample, with levels `Benign` and `Malignant`.
+
+### Default model
+
+Random Forest is used by default when the model argument is omitted.
+
+```r
+predict_cancer(example_data)
+```
+
+### Use your own data
+
+Users can also import their own CSV files containing the 30 required feature columns.
+
+```r
+your_data <- read.csv(
+  "your_data.csv",
+  check.names = FALSE
+)
+
+predict_cancer(your_data, model = "rf")
+
+predict_cancer(your_data, model = "logistic")
+```
+
+Replace `your_data.csv` with the path to your input CSV file.
+
+The argument `check.names = FALSE` preserves the original feature names, including spaces.
+
+### Function arguments
+
+| Argument | Description |
+|:--|:--|
+| `data` | A data frame containing the 30 required numerical features. |
+| `model` | The prediction model: `"rf"` for Random Forest or `"logistic"` for Ridge Logistic Regression. The default is `"rf"`. |
+
+Both models use a classification threshold of 0.5, with Malignant treated as the positive class.
+
+### Input requirements
+
+- Input must be a data frame.
+- All 30 required feature columns must be present.
+- Feature names must match those required by the trained models.
+- Feature values must be numeric and finite.
+- Additional columns are allowed and are ignored by the prediction function.
+- Users should provide the original numerical features without applying external scaling.
+
+The Random Forest model uses the original numerical features, while the Ridge Logistic Regression model automatically applies the preprocessing parameters obtained during model training.
+
+### Function documentation
+
+Detailed function documentation can be accessed in R using:
+
+```r
+?predict_cancer
+```
+
+The documented examples can also be executed using:
+
+```r
+example("predict_cancer")
+```
 
 ## Model Performance
 
-Both models were evaluated on a held-out test set of 170 samples.
+The models were evaluated using a held-out test set containing 170 samples.
 
-| Metric   | Random Forest | Logistic Regression |
-|----------|--------------:|--------------------:|
-| Accuracy |        0.9588 |              0.9765 |
-| AUROC    |        0.9897 |              0.9951 |
-| AUPRC    |        0.9863 |              0.9929 |
+| Metric | Random Forest | Ridge Logistic Regression |
+|:--|--:|--:|
+| Accuracy | 0.9588 | 0.9765 |
+| AUROC | 0.9897 | 0.9951 |
+| AUPRC | 0.9863 | 0.9929 |
 
-Logistic Regression achieved higher performance across the three
-reported metrics on this test set.
+Ridge Logistic Regression achieved higher performance across the three reported metrics on this test set.
+
+These results represent performance on the original held-out test set and do not establish generalisability to independent populations or clinical settings.
 
 ## Shiny Application
 
-An interactive web application is also available:
+The project also provides an interactive Shiny application for breast cancer prediction.
 
-[Open the BIO215 Group 29 Shiny
-App](https://pdin.shinyapps.io/bio215-group29/)
+[Open the BIO215 Group 29 Shiny App](https://pdin.shinyapps.io/bio215-group29/)
 
-## Important Note
+## Data Source
 
-This package is intended for educational and research purposes only. Its
-predictions should not be used as a substitute for professional medical
-diagnosis. Further validation using independent datasets is required
-before any clinical application.
+[Wisconsin Diagnostic Breast Cancer Dataset (Kaggle)](https://www.kaggle.com/datasets/uciml/breast-cancer-wisconsin-data)
+
+## Notes
+
+This package is intended for educational and research purposes. Its predictions should not be used as a substitute for professional medical diagnosis.
