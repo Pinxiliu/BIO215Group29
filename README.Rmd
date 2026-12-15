@@ -1,3 +1,4 @@
+
 ---
 output: github_document
 ---
@@ -6,36 +7,44 @@ output: github_document
 
 ## Overview
 
-BIO215Group29 is an R package for breast cancer classification using machine learning. It provides a prediction function based on two trained models: Random Forest and Logistic Regression.
+BIO215Group29 is an R package for breast cancer classification using machine learning. It provides a prediction function based on two trained models: Random Forest and Ridge Logistic Regression.
 
 The models were trained using the Wisconsin Diagnostic Breast Cancer dataset and use 30 numerical features extracted from digitised images of fine needle aspirates (FNA) of breast masses.
 
-The package predicts whether a sample is classified as Benign or Malignant.
+The package predicts whether a sample is classified as Benign or Malignant without requiring users to retrain the models.
 
 ## Installation
 
 Install the package from GitHub using:
 
-```r
+```{r installation, eval=FALSE}
 install.packages("remotes")
-remotes::install_github("YOUR_GITHUB_USERNAME/BIO215Group29")
+remotes::install_github("Pinxiliu/BIO215Group29")
 ```
-
-Replace `YOUR_GITHUB_USERNAME` with the GitHub account or organisation that hosts the repository.
 
 ## Usage
 
 Load the package:
 
-```r
+```{r load-package, eval=FALSE}
 library(BIO215Group29)
 ```
 
 The `predict_cancer()` function accepts a data frame containing the 30 required numerical features.
 
+### Prepare input data
+
+Import a CSV file containing the required feature columns:
+
+```{r prepare-data, eval=FALSE}
+your_data <- read.csv("your_data.csv", check.names = FALSE)
+```
+
+Replace `your_data.csv` with the path to your input CSV file.
+
 ### Random Forest
 
-```r
+```{r random-forest, eval=FALSE}
 predictions_rf <- predict_cancer(
   data = your_data,
   model = "rf"
@@ -46,7 +55,7 @@ head(predictions_rf)
 
 ### Logistic Regression
 
-```r
+```{r logistic-regression, eval=FALSE}
 predictions_lr <- predict_cancer(
   data = your_data,
   model = "logistic"
@@ -57,12 +66,30 @@ head(predictions_lr)
 
 The function returns a factor containing the predicted classes: `Benign` or `Malignant`.
 
+### Function arguments
+
+| Argument | Description |
+|:--|:--|
+| `data` | A data frame containing the 30 required numerical features. |
+| `model` | The prediction model: `"rf"` for Random Forest or `"logistic"` for Ridge Logistic Regression. The default is `"rf"`. |
+
+The classification threshold used in the original model evaluation was 0.5, with Malignant treated as the positive class.
+
 ### Input requirements
 
 - Input must be a data frame.
 - All 30 required feature columns must be present.
+- Feature names must match those required by the trained models.
 - Feature values must be numeric and finite.
 - Additional columns are allowed and are ignored by the prediction function.
+
+### Function documentation
+
+Detailed function documentation can be accessed in R using:
+
+```{r documentation, eval=FALSE}
+?predict_cancer
+```
 
 ## Model Performance
 
@@ -83,6 +110,10 @@ These results represent performance on the original held-out test set and do not
 The project also provides an interactive Shiny application for breast cancer prediction.
 
 [Open the BIO215 Group 29 Shiny App](https://pdin.shinyapps.io/bio215-group29/)
+
+## Data Source
+
+[Wisconsin Diagnostic Breast Cancer Dataset (Kaggle)](https://www.kaggle.com/datasets/uciml/breast-cancer-wisconsin-data)
 
 ## Notes
 
