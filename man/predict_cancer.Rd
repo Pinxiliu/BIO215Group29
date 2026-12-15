@@ -7,14 +7,55 @@
 predict_cancer(data, model = "rf")
 }
 \arguments{
-\item{data}{A data.frame containing the 30 required numeric features.}
+\item{data}{A data.frame containing all 30 required numeric
+morphological features from the Wisconsin Diagnostic Breast
+Cancer (WDBC) dataset. Feature names must match those used
+during model training. Missing or non-finite values are not
+allowed.}
 
-\item{model}{Model to use. Choose either "rf" or "logistic".}
+\item{model}{A character string specifying the prediction
+model. Choose either \code{"rf"} for Random Forest or
+\code{"logistic"} for Ridge Logistic Regression.
+The default is \code{"rf"}.}
 }
 \value{
-A factor containing predicted classes: "Benign" or "Malignant".
+A factor containing one predicted class per input row,
+with levels \code{"Benign"} and \code{"Malignant"}.
 }
 \description{
-Predicts breast cancer diagnosis using a Random Forest
-or Logistic Regression model.
+Predicts breast cancer diagnosis using a pre-trained
+Random Forest or Ridge Logistic Regression model based
+on 30 cell-nucleus morphological features.
+}
+\details{
+Both trained models are stored internally within the package,
+allowing predictions without retraining.
+
+The Random Forest model uses the original numeric features.
+The Ridge Logistic Regression model applies the preprocessing
+parameters obtained during model training before prediction.
+
+Both models use a probability threshold of 0.5 to classify
+samples as benign or malignant.
+
+The package is intended for educational and research purposes
+only and is not a validated clinical diagnostic tool.
+}
+\examples{
+# Load the example dataset included in the package
+example_file <- system.file(
+  "extdata", "example_input.csv",
+  package = "BIO215Group29"
+)
+
+example_data <- read.csv(example_file, check.names = FALSE)
+
+# Predict using Random Forest
+predict_cancer(example_data, model = "rf")
+
+# Predict using Logistic Regression
+predict_cancer(example_data, model = "logistic")
+
+# Use the default Random Forest model
+predict_cancer(example_data)
 }
