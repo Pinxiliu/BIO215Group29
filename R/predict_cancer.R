@@ -41,6 +41,24 @@
 #' purposes and should not be used as a substitute for
 #' professional medical diagnosis.
 #'
+#' @examples
+#' # Load the example dataset included in the package
+#' example_file <- system.file(
+#'   "extdata", "example_input.csv",
+#'   package = "BIO215Group29"
+#' )
+#'
+#' example_data <- read.csv(example_file, check.names = FALSE)
+#'
+#' # Predict using Random Forest
+#' predict_cancer(example_data, model = "rf")
+#'
+#' # Predict using Logistic Regression
+#' predict_cancer(example_data, model = "logistic")
+#'
+#' # Use the default Random Forest model
+#' predict_cancer(example_data)
+#'
 #' @importFrom stats predict
 #' @import caret
 #' @import glmnet
