@@ -1,12 +1,47 @@
+
 #' Predict breast cancer diagnosis
 #'
-#' Predicts breast cancer diagnosis using a Random Forest
-#' or Logistic Regression model.
+#' @description
+#' Classifies breast masses as benign or malignant using a
+#' pre-trained Random Forest or Ridge Logistic Regression model.
+#' Both models were trained on the Wisconsin Diagnostic Breast
+#' Cancer (WDBC) dataset using 30 numerical features describing
+#' cell nucleus morphology.
 #'
-#' @param data A data.frame containing the 30 required numeric features.
-#' @param model Model to use. Choose either "rf" or "logistic".
+#' @param data A data.frame containing all 30 required numeric
+#'   feature columns. Column names must match the features used
+#'   during model training. All required feature values must be
+#'   numeric and finite, without missing values, NaN or Inf.
+#'   Additional columns are ignored, and the required columns
+#'   are automatically arranged in the correct order.
+#' @param model A character string specifying the prediction
+#'   model. Choose \code{"rf"} for Random Forest or
+#'   \code{"logistic"} for Ridge Logistic Regression.
+#'   The default is \code{"rf"}.
 #'
-#' @return A factor containing predicted classes: "Benign" or "Malignant".
+#' @return A factor containing one predicted class per input row,
+#'   with levels \code{"Benign"} and \code{"Malignant"}.
+#'   Predictions are returned in the same order as the input rows.
+#'
+#' @details
+#' The Random Forest model uses the original numerical features.
+#' The Ridge Logistic Regression model applies the centering
+#' and scaling parameters estimated from the training dataset
+#' before prediction.
+#'
+#' Both models use a probability threshold of 0.5, with
+#' Malignant treated as the positive class. Probabilities
+#' greater than or equal to 0.5 are classified as Malignant;
+#' otherwise, the sample is classified as Benign.
+#'
+#' The trained models and preprocessing objects are included
+#' internally in the package. Users do not need to retrain
+#' the models before making predictions.
+#'
+#' This function is intended for educational and research
+#' purposes and should not be used as a substitute for
+#' professional medical diagnosis.
+#'
 #' @importFrom stats predict
 #' @import caret
 #' @import glmnet
