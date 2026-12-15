@@ -1,4 +1,3 @@
-
 #' Predict breast cancer diagnosis
 #'
 #' @description
